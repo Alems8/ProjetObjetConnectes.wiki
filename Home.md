@@ -7,11 +7,11 @@ Ce projet a été conçu pour améliorer la sécurité, le confort et l'efficaci
 *Figure 1: Maquette de la maison connectée.*
 
 ## Table des Matières
-1. [Introduction](./Introduction
+1. [Introduction](./Introduction)
 2. [Ressources et Budget](./Ressources-et-Budget)
-3. [Scénario d'Utilisation](./Scenario-d-Utilisation)
-4. [Bilan](./Bilan.md)
-5. [Futures Améliorations](./FutureWorks.md)
+3. [Scénario d'Utilisation](./Scénario-d’Utilisation)
+4. [Bilan](./Bilan)
+5. [Futures Améliorations](./FutureWorks)
 
 ---
 
