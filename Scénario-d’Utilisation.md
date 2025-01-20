@@ -127,8 +127,8 @@ La vidéo ci-dessous montre toutes les fonctionnalités principales en action :
 - Contrôle NFC pour verrouiller/déverrouiller la porte.
 - Interaction via l’application mobile.
 
-![Vidéo Démonstrative] 
-*Figure 5 : Démonstration vidéo des fonctionnalités.*
+Vidéo Démonstrative: https://youtu.be/he0EV3SXBvs
+
 
 ---
 
