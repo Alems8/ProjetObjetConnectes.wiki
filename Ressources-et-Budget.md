@@ -32,7 +32,7 @@
 | **Total Matériel**     | **135,22 €**      |
 
 ### Visualisation des Dépenses
-![Répartition des Dépenses](./assets/pie_chart_expenses.png)  
+![Répartition des Dépenses](https://github.com/user-attachments/assets/5333ea32-ec21-4093-84a2-1be39db93361)  
 *Figure 1 : Répartition des dépenses par catégorie.*
 
 ## Temps de Travail
@@ -47,4 +47,5 @@ L’ensemble du travail a principalement été réalisé dans le **Fablab**.
 En se basant sur la rémunération minimale d’un stagiaire en France (**4,35 €/h**), le coût total estimé pour le temps de travail est le suivant :
 - **Temps de travail par personne :** 40h × 4,35 €/h = **174 €**
 - **Temps de travail global (2 personnes) :** 174 € × 2 = **348 €**
+
 
