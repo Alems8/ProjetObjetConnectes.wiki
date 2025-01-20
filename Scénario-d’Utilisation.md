@@ -1,24 +1,138 @@
-1. **Surveillance de l'environnement :**  
-   - Le capteur de température et le capteur de gaz surveillent les variations et détectent les anomalies.  
-   - Les LEDs s’allument pour signaler des alertes comme la présence de gaz.
+## Introduction
 
-2. **Interaction via Bluetooth :**  
-   - L’utilisateur peut contrôler les dispositifs à distance via une application mobile connectée par Bluetooth.  
+Cette section détaille le fonctionnement de notre maquette *Maison Connectée*. Nous avons divisé cette analyse en deux parties principales :
+1. **La configuration Arduino**, où nous expliquons comment les capteurs, les actuateurs, et la communication Bluetooth ont été intégrés et câblés.
+2. **L'application mobile**, développée pour interagir avec le système à distance.
 
-3. **Contrôle d’accès NFC :**  
-   - L’utilisation d’un tag NFC permet de verrouiller ou déverrouiller la porte.  
-   - Le servo-moteur agit selon les commandes reçues.  
+Chacune de ces parties est accompagnée de descriptions des sous-systèmes et d’une démonstration vidéo pour illustrer les fonctionnalités.
 
-### Implémentation Technique
-- **Arduino IDE :**
-  - Le projet comporte deux fichiers de code principaux :
-    1. Un fichier pour l’Arduino Uno, responsable de la gestion des capteurs (température, gaz) et des LEDs.
-    2. Un fichier pour la Nucleo F411-RE, utilisé pour le contrôle du NFC et du servo-moteur pour la porte.
-  - Chaque fichier est documenté pour faciliter la compréhension et la maintenance.
+### Configuration Arduino
 
-- **MIT App Inventor :**
-  - L’application mobile, développée avec MIT App Inventor, permet de :
-    - Recevoir les données des capteurs via Bluetooth.
-    - Envoyer des commandes pour interagir avec le système (par exemple, activer/désactiver des fonctionnalités).
+Pour gérer les différents capteurs et dispositifs, plusieurs bibliothèques ont été utilisées. Chaque bibliothèque joue un rôle clé dans l'intégration des fonctionnalités de la maquette.
 
-**Vidéo de démonstration :** Une vidéo est incluse pour présenter toutes les fonctionnalités en action.
+#### Bibliothèques utilisées :
+1. **<Wire.h>**  
+   - Fournit une interface pour la communication I2C entre l’Arduino et le capteur MCP9808 (température).
+
+2. **"Seeed_MCP9808.h"**  
+   - Bibliothèque dédiée au capteur de température MCP9808. Elle permet de lire les données de température avec précision.
+
+3. **<SoftwareSerial.h>**  
+   - Utilisée pour configurer une communication série avec le module Bluetooth HC05.
+
+4. **<Servo.h>**  
+   - Permet de contrôler le servo-moteur utilisé pour le verrouillage/déverrouillage de la porte.
+
+5. **"nfc_utils.h", "rfal_nfc.h", "rfal_rfst25r3911.h", "ndef_class.h"**  
+   - Ensemble de bibliothèques nécessaires pour la gestion des fonctionnalités NFC avec le lecteur X-NUCLEO-NFC05A1. Ces bibliothèques facilitent la lecture des tags NFC et l’envoi de commandes pour interagir avec le système.
+
+#### NFC + Servo Subsystem
+
+**Fonctionnalité :**  
+Ce sous-système vérifie l’accès et contrôle le mécanisme de verrouillage/déverrouillage de la porte.
+
+**Comportement :**  
+- Lorsque le tag NFC correct est placé devant le lecteur, celui-ci :  
+  1. Reconnaît l’identifiant du tag.
+  2. Envoie une commande au servo-moteur pour déverrouiller la porte.
+- La porte reste déverrouillée pendant **10 secondes**, après quoi elle se verrouille automatiquement.
+
+**Fonctionnement :**  
+- La carte Nucleo F411-RE scanne périodiquement la zone de détection pour la présence d’un tag NFC.
+- Si un tag est détecté :  
+  1. Son identifiant est lu.  
+  2. Il est comparé à un identifiant préenregistré dans le système.  
+  3. Si l’identifiant correspond, une commande est envoyée au servo-moteur pour déverrouiller la porte.
+
+**Schéma :**  
+<img src="https://github.com/user-attachments/assets/8e0e2903-b522-491c-9f8e-952e3ae353ef" alt="NFC + Servo Subsystem" width="300"/>  
+*Figure 1 : Sub-système NFC et servo-moteur.*
+
+
+#### Capteur de Gaz (MQ5)
+
+**Fonctionnalité :**  
+Le capteur MQ5 surveille l’environnement pour détecter la présence de gaz inflammables.
+
+**Comportement :**  
+- Si une concentration de gaz dépasse le seuil défini :  
+  1. Une LED rouge s’allume pour avertir visuellement l’utilisateur.  
+  2. Un buzzer émet un son d’alerte pour renforcer le signal.  
+  3. Les données sont également envoyées via Bluetooth à l’application mobile, permettant une consultation à distance.
+
+**Fonctionnement :**  
+- L’Arduino Uno effectue une lecture continue des données provenant du capteur MQ5.  
+- Lorsque le seuil prédéfini est dépassé :  
+  1. La LED rouge est activée.  
+  2. Une commande est envoyée pour activer le buzzer.  
+  3. Les valeurs sont transmises à l’application mobile pour notifier l’utilisateur.
+
+**Schéma :**  
+<img src="https://github.com/user-attachments/assets/1947e827-77a8-4bcc-bfe5-e591ea0d4355" alt="Schéma MQ5" width="450" />
+<br>
+*Figure 2 : Sub-système de détection de gaz avec le capteur MQ5.*
+
+#### Capteur de Température (MCP9808)
+
+**Fonctionnalité :**  
+Le capteur MCP9808 surveille la température ambiante et agit comme un déclencheur pour un radiateur dans un scénario réel.
+
+**Comportement :**  
+- Si la température mesurée est inférieure à une valeur seuil définie par l’utilisateur :  
+  1. Le système simule l’activation d’un radiateur en allumant une LED verte.  
+  2. Les données de température sont également envoyées via Bluetooth à l’application mobile pour consultation.
+
+**Fonctionnement :**  
+- L’Arduino Uno effectue une lecture périodique des données provenant du capteur MCP9808.  
+- Lorsque la température mesurée est inférieure à la valeur seuil définie :  
+  1. Une commande est envoyée pour activer la LED verte.  
+  2. Cette LED verte représente un radiateur dans la maquette.  
+- Les données de température actuelles sont transmises à l’application mobile.
+
+**Schéma :**  
+<img src="https://github.com/user-attachments/assets/aba5ee0b-c193-4fcb-9154-f7b093ef4f64" alt="Schéma MCP9808" width="300" />
+<img src="https://github.com/user-attachments/assets/7cf5951f-2d5c-4f47-8710-3110fed52ccd" alt="Led vert allumé" width="300" />
+<br>
+*Figure 3: Sub-système de surveillance de la température avec le capteur MCP9808.*
+
+#### Normal LEDs
+
+**Fonctionnalité :**  
+Les LEDs normales sont utilisées pour éclairer la maquette de la maison et peuvent être activées ou désactivées via l’application mobile.
+
+**Comportement :**  
+- Lorsque l’Arduino Uno reçoit une commande via Bluetooth :  
+  1. La commande contient le nom de la LED (RGB ou une LED spécifique).  
+  2. Elle indique l’état demandé (`ON` ou `OFF`).  
+  3. L’Arduino transmet l’action à la LED correspondante.
+
+**Fonctionnement :**  
+- L’application mobile envoie des commandes spécifiques, comme `LED_Cuisine 1` ou `LED_Cuisine 2`, pour contrôler l’état des LEDs.  
+- L’Arduino interprète ces commandes et active ou désactive la LED demandée.
+
+**Schéma :**  
+<img src="https://github.com/user-attachments/assets/3cf47f3f-9487-4ceb-ae22-b28ae6b9d86d" alt="LED RGB off" width="300"/>   
+<img src="https://github.com/user-attachments/assets/00147d4b-3a8d-422f-8c21-8625daf8b4c0" alt="LED RGB off" width="300"/>
+<img src="https://github.com/user-attachments/assets/50e4a30a-7a60-448f-921d-9a81f7dfd8c5" alt="LED RGB off" width="300"/>
+<br>
+*Figure 4: Sub-système d'éclairage normal avec LEDs.*
+
+### Configuration App Mobile
+
+## Vidéo Démonstration
+
+La vidéo ci-dessous montre toutes les fonctionnalités principales en action :  
+- Détection de gaz et alerte visuelle.
+- Lecture de la température et activation des LEDs en fonction du seuil.
+- Contrôle NFC pour verrouiller/déverrouiller la porte.
+- Interaction via l’application mobile.
+
+![Vidéo Démonstrative] 
+*Figure 5 : Démonstration vidéo des fonctionnalités.*
+
+---
+
+### Résumé des Fonctionnalités Démontrées
+1. Surveillance des capteurs (gaz et température) avec alertes visuelles.
+2. Contrôle à distance des LEDs via l’application mobile.
+3. Utilisation du NFC pour le contrôle d’accès.
