@@ -133,12 +133,25 @@ Une fois connectée, le fonctionnement dépendra de l'action que vous aimeriez p
 #### Connexion Bluetooth
 
 **Fonctionnalité**
-La connexion bluetooth permet d'établir la communication entre l'application mobile et le module arduino
+La connexion bluetooth permet d'établir la communication entre l'application mobile et le module Arduino afin d'effectuer des commandes à distances.
 
 **Comportement**
-**Fonctionnement**
+- Si l'utilisateur clique sur le bouton switch "ON/OFF" de la led :
+> 1. L’application mobile envoie des commandes spécifiques, comme `LED_Cuisine 1` ou `LED_Cuisine 2` à l'arduino
+> 2. L'état correspondant est associé à cette commande
+> 3. Arduino la transmet à la led qui va s'exécuter
 
-#### Etat des LEDS
+- Si l'utilisateur clique sur le bouton vocal :
+> 1. L'utilisateur dira par exemple "Allume cuisine" ou "Eteindre cuisine" selon l'état qu'il souhaite observer.
+> 2. Cette parole sera traduite sous forme de texte et associée à la commande correspondante à un clic de bouton.
+Notons que dans l'exemple le nom de la LED "Cuisine" est bien spécifiée pour éviter les ambiguités en cas de multiples LEDs. Il est aussi possible d'allumer et d'éteindre l'ensemble via les demandes "Allume tout" et "Eteindre tout"
+
+**Fonctionnement**
+- Les échanges de données entre l'application et les modules se fera via cette connexion
+- Sur un des pages, sélectionnez parmi la liste des appareils disponibles "HC-05"
+- Vérifiez que le message "Déconnecté" du départ se change en "Connecté"
+
+#### Etat des LEDS/ Commande vocale
 
 **Fonctionnalité**
 Nous avons des Leds simples pour éclairer la maison et des leds RGB qui changent de couleur selon le bon vouloir de l'utilisateur.
@@ -155,8 +168,16 @@ Nous avons des Leds simples pour éclairer la maison et des leds RGB qui changen
 
 **Fonctionnalité**
 Permettre à l'utilisateur de connaitre les différents paramètres de sa maison en temps réel.
+
 **Comportement**
+- Les données reçues via le HC-05 sont affichées sur la page
+- L'utilisateur peut modifier le seuil de température à respecter via la barre de jaugeage présente afin de déclencher ou pas le radiateur ici simulé par une led verte
+
 **Fonctionnement**
+- L’Arduino Uno effectue une lecture périodique des données provenant des capteurs MCP9808 et MQ5 pour la température et la teneur en gaz de l'air.
+- L’Application reçoit ces informations via le bluetooth et les affiche.
+- L'application permet aussi d'établir le seuil de température à atteindre en modifiant le positionnement de la barre
+- Cette donnée sera traduite et retransmise à l'arduino pour traitement.
 
 #### 
 
