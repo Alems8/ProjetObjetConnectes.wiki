@@ -136,6 +136,24 @@ Une fois connectée, le fonctionnement dépendra de l'action que vous aimeriez p
 La connexion bluetooth permet d'établir la communication entre l'application mobile et le module Arduino afin d'effectuer des commandes à distances.
 
 **Comportement**
+- Se placer sur une des pages de l'application
+- Accédez à la liste des appareils connectés et sélectionnez "HC-05"
+- La page de choix se fermera et l'état passera à "connecté"
+- Sur le module, la lumière va se stabiliser
+
+**Fonctionnement**
+- Les échanges de données entre l'application et les modules se fera via cette connexion.
+- La connexion se fait en utilisant l'état de connexion bluetooth du téléphone, veuillez à ce qu'aucune application ne soit déjà connectée à votre module HC-05.
+- Sur un des pages, sélectionnez parmi la liste des appareils disponibles "HC-05".
+- Vérifiez que le message "Déconnecté" du départ se change en "Connecté" pour la confirmation de connexion.
+- Il est possible de le faire sur n'importe quelle page.
+
+#### Etat des LEDS/ Commande vocale
+
+**Fonctionnalité**
+Nous avons des Leds simples pour éclairer la maison et des leds RGB qui changent de couleur selon le bon vouloir de l'utilisateur.
+
+**Comportement**
 - Si l'utilisateur clique sur le bouton switch "ON/OFF" de la led :
 > 1. L’application mobile envoie des commandes spécifiques, comme `LED_Cuisine 1` ou `LED_Cuisine 2` à l'arduino
 > 2. L'état correspondant est associé à cette commande
@@ -145,20 +163,12 @@ La connexion bluetooth permet d'établir la communication entre l'application mo
 > 1. L'utilisateur dira par exemple "Allume cuisine" ou "Eteindre cuisine" selon l'état qu'il souhaite observer.
 > 2. Cette parole sera traduite sous forme de texte et associée à la commande correspondante à un clic de bouton.
 Notons que dans l'exemple le nom de la LED "Cuisine" est bien spécifiée pour éviter les ambiguités en cas de multiples LEDs. Il est aussi possible d'allumer et d'éteindre l'ensemble via les demandes "Allume tout" et "Eteindre tout"
+> 3. Après avoir été associé au cas de _Clique sur le bouton_ switch de la LED correspondante, les étapes suivantes sont semblables au premier cas.
 
-**Fonctionnement**
-- Les échanges de données entre l'application et les modules se fera via cette connexion
-- Sur un des pages, sélectionnez parmi la liste des appareils disponibles "HC-05"
-- Vérifiez que le message "Déconnecté" du départ se change en "Connecté"
+Il serait bon de noter que la couleur du bouton switch de la led correspondante est directement associée à l'état actuel de la led (vert -> ON)
 
-#### Etat des LEDS/ Commande vocale
-
-**Fonctionnalité**
-Nous avons des Leds simples pour éclairer la maison et des leds RGB qui changent de couleur selon le bon vouloir de l'utilisateur.
-
-**Comportement**
-- 
--
+- Si l'utilisateur aimerait changer de couleur:
+> 1. 
 
 **Fonctionnement**
 -
