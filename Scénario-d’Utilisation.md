@@ -169,8 +169,8 @@ Il serait bon de noter que la couleur du bouton switch de la led correspondante 
 
 - Si l'utilisateur aimerait changer de couleur:
 > 1. Se positionner sur l'image pour le choix de couleurs
-> 2. bouger le cercle jusqu'à la couleur souhaitée
-> 3. valider la couleur et observer les Leds s'allumer
+> 2. bouger le cercle présent au centre de l'image jusqu'à la couleur souhaitée (Voir le carré juste à droite)
+> 3. valider le choix de couleur et observer les Leds s'allumer.
 
 **Fonctionnement**
 - Les données reçues par l'application sont traduites et transmises au module bluetooth
