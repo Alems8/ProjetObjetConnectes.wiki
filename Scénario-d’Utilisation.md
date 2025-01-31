@@ -165,12 +165,16 @@ Nous avons des Leds simples pour éclairer la maison et des leds RGB qui changen
 Notons que dans l'exemple le nom de la LED "Cuisine" est bien spécifiée pour éviter les ambiguités en cas de multiples LEDs. Il est aussi possible d'allumer et d'éteindre l'ensemble via les demandes "Allume tout" et "Eteindre tout"
 > 3. Après avoir été associé au cas de _Clique sur le bouton_ switch de la LED correspondante, les étapes suivantes sont semblables au premier cas.
 
+<img src="https://github.com/user-attachments/assets/dc6a4e59-00b3-4fd4-8444-a063ee8bc048" width="300"></img>
+
 Il serait bon de noter que la couleur du bouton switch de la led correspondante est directement associée à l'état actuel de la led (vert -> ON)
 
 - Si l'utilisateur aimerait changer de couleur:
 > 1. Se positionner sur l'image pour le choix de couleurs
 > 2. bouger le cercle présent au centre de l'image jusqu'à la couleur souhaitée (Voir le carré juste à droite)
 > 3. valider le choix de couleur et observer les Leds s'allumer.
+
+<img src="https://github.com/user-attachments/assets/abf04a1b-d208-4ded-b6dd-b230447f2e8e" width="300"></src>
 
 **Fonctionnement**
 - Les données reçues par l'application sont traduites et transmises au module bluetooth
@@ -190,6 +194,8 @@ Permettre à l'utilisateur de connaitre les différents paramètres de sa maison
 - L’Application reçoit ces informations via le bluetooth et les affiche.
 - L'application permet aussi d'établir le seuil de température à atteindre en modifiant le positionnement de la barre
 - Cette donnée sera traduite et retransmise à l'Arduino pour traitement.
+
+<img src="https://github.com/user-attachments/assets/b200c62a-518c-4d50-8e8b-6cf49c24ec14" width="300"></img>
 
 #### Création de la palette de couleurs pour les leds RGB
 
