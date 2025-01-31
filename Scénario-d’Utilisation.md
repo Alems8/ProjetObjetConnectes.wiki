@@ -168,11 +168,13 @@ Notons que dans l'exemple le nom de la LED "Cuisine" est bien spécifiée pour �
 Il serait bon de noter que la couleur du bouton switch de la led correspondante est directement associée à l'état actuel de la led (vert -> ON)
 
 - Si l'utilisateur aimerait changer de couleur:
-> 1. 
+> 1. Se positionner sur l'image pour le choix de couleurs
+> 2. bouger le cercle jusqu'à la couleur souhaitée
+> 3. valider la couleur et observer les Leds s'allumer
 
 **Fonctionnement**
--
--
+- Les données reçues par l'application sont traduites et transmises au module bluetooth
+- Les modules concernés exécutent les commandes correspondantes.
 
 #### Affichage des données
 
@@ -187,9 +189,17 @@ Permettre à l'utilisateur de connaitre les différents paramètres de sa maison
 - L’Arduino Uno effectue une lecture périodique des données provenant des capteurs MCP9808 et MQ5 pour la température et la teneur en gaz de l'air.
 - L’Application reçoit ces informations via le bluetooth et les affiche.
 - L'application permet aussi d'établir le seuil de température à atteindre en modifiant le positionnement de la barre
-- Cette donnée sera traduite et retransmise à l'arduino pour traitement.
+- Cette donnée sera traduite et retransmise à l'Arduino pour traitement.
 
-#### 
+#### Création de la palette de couleurs pour les leds RGB
+
+- Prendre une image avec le maximum de couleurs possibles
+- Au centre généralement blanc de cette image, placer le curseur qui peut juste être une balle mobile et qui devra être mobile uniquement sur cette image
+- A chaque mouvement de la balle, récupérer son positionnement et sa couleur de fond.
+- La couleur de fond sera affichée juste à côté pour permettre à l'utilisateur de mieux visualiser son choix.
+- Les coordonnées recueillies quant à elles, seront séparées par nos soins à l'aide d'une virgule et traitées en arrière plan.
+- Lorsque l'utilisateur valide son choix, les coordonnées sont traduites sous la forme "255,255,255" et sont envoyées aux leds concernées via le module Bluetooth.
+- La led reçoit la commande et s'illumine de la couleur choisie.
 
 ## Vidéo Démonstration
 
