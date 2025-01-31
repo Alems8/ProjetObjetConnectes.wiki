@@ -125,9 +125,40 @@ L'application a été conçue à l'aide de **MIT APPINVENTOR2** qui permet de cr
 Notre application se constitue essentiellement d'une:
 - page de connexion utilisateur
 - page dédiée à l'éclairage
-- page dédiée aux températures.
+- page dédiée à la température, l'humidité et la qualité de l'air (pour le capteur de gaz).
 
-Pour pouvoir communiquer avec notre module Arduino, notre application devra obligatoirement établir une connexion à partir du module bluetooth HC05 pour maintenir la communication.
+Pour pouvoir communiquer avec notre module Arduino, notre application devra obligatoirement établir une connexion à partir du module bluetooth HC05 pour maintenir la communication. 
+Une fois connectée, le fonctionnement dépendra de l'action que vous aimeriez poser.
+
+#### Connexion Bluetooth
+
+**Fonctionnalité**
+La connexion bluetooth permet d'établir la communication entre l'application mobile et le module arduino
+
+**Comportement**
+**Fonctionnement**
+
+#### Etat des LEDS
+
+**Fonctionnalité**
+Nous avons des Leds simples pour éclairer la maison et des leds RGB qui changent de couleur selon le bon vouloir de l'utilisateur.
+
+**Comportement**
+- 
+-
+
+**Fonctionnement**
+-
+-
+
+#### Affichage des données
+
+**Fonctionnalité**
+Permettre à l'utilisateur de connaitre les différents paramètres de sa maison en temps réel.
+**Comportement**
+**Fonctionnement**
+
+#### 
 
 ## Vidéo Démonstration
 
