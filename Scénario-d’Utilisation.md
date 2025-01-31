@@ -119,13 +119,15 @@ Les LEDs normales sont utilisées pour éclairer la maquette de la maison et peu
 *Figure 4: Sub-système d'éclairage normal avec LEDs.*
 
 ### Configuration App Mobile
-L'application a été conçue à l'aide de **MIT APPINVENTOR2** qui permet de créer des applications mobiles par assemblage de blocs. Ces blocs une fois assemblés sont traduits en java pour pouvoir être exécutés.
+
+L'application a été conçue à l'aide de **MIT APPINVENTOR2** qui permet de créer des applications mobiles par assemblage de blocs. Ces blocs une fois assemblés sont traduits en java pour pouvoir être exécutés. 
+
 Notre application se constitue essentiellement d'une:
 - page de connexion utilisateur
 - page dédiée à l'éclairage
 - page dédiée aux températures.
 
-Pour pouvoir communiquer avec notre module Arduino, notre application devra obligatoirement établir une connexion à partir du module bluetooth HC05 que nous avons choisi pour notre travail.
+Pour pouvoir communiquer avec notre module Arduino, notre application devra obligatoirement établir une connexion à partir du module bluetooth HC05 pour maintenir la communication.
 
 ## Vidéo Démonstration
 
