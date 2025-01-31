@@ -109,6 +109,7 @@ Les LEDs normales sont utilisées pour éclairer la maquette de la maison et peu
 **Fonctionnement :**  
 - L’application mobile envoie des commandes spécifiques, comme `LED_Cuisine 1` ou `LED_Cuisine 2`, pour contrôler l’état des LEDs.  
 - L’Arduino interprète ces commandes et active ou désactive la LED demandée.
+- L'application permet de changer les couleurs des leds RGB à volonté et de façon simplifiée`.
 
 **Schéma :**  
 <img src="https://github.com/user-attachments/assets/3cf47f3f-9487-4ceb-ae22-b28ae6b9d86d" alt="LED RGB off" width="300"/>   
@@ -118,6 +119,13 @@ Les LEDs normales sont utilisées pour éclairer la maquette de la maison et peu
 *Figure 4: Sub-système d'éclairage normal avec LEDs.*
 
 ### Configuration App Mobile
+L'application a été conçue à l'aide de **MIT APPINVENTOR2** qui permet de créer des applications mobiles par assemblage de blocs. Ces blocs une fois assemblés sont traduits en java pour pouvoir être exécutés.
+Notre application se constitue essentiellement d'une:
+- page de connexion utilisateur
+- page dédiée à l'éclairage
+- page dédiée aux températures.
+
+Pour pouvoir communiquer avec notre module Arduino, notre application devra obligatoirement établir une connexion à partir du module bluetooth HC05 que nous avons choisi pour notre travail.
 
 ## Vidéo Démonstration
 
