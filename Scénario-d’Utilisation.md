@@ -1,10 +1,26 @@
 ## Introduction
 
-Cette section détaille le fonctionnement de notre maquette *Maison Connectée*. Nous avons divisé cette analyse en deux parties principales :
-1. **La configuration Arduino**, où nous expliquons comment les capteurs, les actuateurs, et la communication Bluetooth ont été intégrés et câblés.
-2. **L'application mobile**, développée pour interagir avec le système à distance.
+Cette section détaille le fonctionnement de notre maquette *Maison Connectée*. Nous avons divisé cette analyse en trois parties principales :
+1. **La conception et la fabrication de la maquette**, expliquant le processus de création du modèle physique de la maison.
+2. **La configuration Arduino**, où nous expliquons comment les capteurs, les actuateurs, et la communication Bluetooth ont été intégrés et câblés.
+3. **L'application mobile**, développée pour interagir avec le système à distance.
 
-Chacune de ces parties est accompagnée de descriptions des sous-systèmes et d’une démonstration vidéo pour illustrer les fonctionnalités.
+Chaque partie est accompagnée de descriptions des sous-systèmes et d’une démonstration vidéo pour illustrer les fonctionnalités.
+
+---
+
+## Création du Modèle de la Maison
+
+Pour réaliser la maquette de la maison, nous avons utilisé **Inkscape** afin de concevoir chaque pièce qui compose la structure finale. Une fois les designs finalisés, nous avons découpé les différentes pièces à l’aide d’un **laser cutter**.
+
+### **Matériaux et Assemblage**
+- **Matériau utilisé:** Bois d’une épaisseur de 3 mm.
+- **Découpe:** Réalisée avec un laser cutter pour assurer une précision optimale.
+- **Assemblage:** Toutes les pièces ont été fixées ensemble à l’aide de colle pour garantir une structure solide.
+
+Les fichiers **Inkscape** permettant de reproduire cette maquette sont fournis dans ce dépôt et peuvent être utilisés directement pour recréer la structure.
+
+
 
 ### Configuration Arduino
 
